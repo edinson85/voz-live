@@ -44,6 +44,9 @@ string output_device_badge_wired
 string output_device_choose
 string output_device_no_low_latency
 string output_device_none
+string output_device_required
+string output_device_unlink
+string output_device_unlink_desc
 string permission_bluetooth_warning
 string permission_grant
 string permission_mic_denied

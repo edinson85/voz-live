@@ -104,11 +104,17 @@ class VoiceRelayService : Service() {
 
     fun startTransmission() {
         val prefs = _userPrefs.value
-        val device = resolveSelectedDevice(prefs.selectedDeviceKey) ?: _devices.value.firstOrNull() ?: return
+        val device = resolveSelectedDevice(prefs.selectedDeviceKey)
 
-        // Debe llamarse casi de inmediato: el sistema exige startForeground() poco
-        // después de startForegroundService(), que ya invocó la Activity al pulsar "activar".
+        // Debe llamarse casi de inmediato en cualquier caso: el sistema exige startForeground()
+        // poco después de startForegroundService(), que ya invocó la Activity al pulsar "activar".
         startForegroundNow(prefs.muted)
+
+        if (device == null) {
+            engine.reportNoDeviceSelected()
+            stopTransmission()
+            return
+        }
 
         engine.setGain(prefs.gain)
         engine.start(device, prefs.routeMode, prefs.aecEnabled, prefs.gain, prefs.muted)
@@ -149,6 +155,15 @@ class VoiceRelayService : Service() {
         }
     }
 
+    /** Quita el dispositivo elegido y evita que se vuelva a auto-seleccionar uno. */
+    fun unlinkDevice() {
+        if (engine.isRunning) {
+            stopTransmission()
+        }
+        deviceRepository.clearSelected()
+        _userPrefs.update { it.copy(selectedDeviceKey = null) }
+    }
+
     fun setRouteMode(mode: RouteMode) {
         _userPrefs.update { it.copy(routeMode = mode) }
         val device = resolveSelectedDevice(_userPrefs.value.selectedDeviceKey) ?: return
@@ -168,7 +183,9 @@ class VoiceRelayService : Service() {
         if (devices.isEmpty()) return
         val prefs = _userPrefs.value
         if (devices.any { it.key == prefs.selectedDeviceKey }) return
-        val restored = devices.firstOrNull { it.key == deviceRepository.lastSelectedKey() }
+        val lastKey = deviceRepository.lastSelectedKey()
+        if (lastKey == OutputDeviceRepository.NONE_SENTINEL) return
+        val restored = devices.firstOrNull { it.key == lastKey }
         val fallback = devices.firstOrNull { it.isBluetooth } ?: devices.first()
         _userPrefs.update { it.copy(selectedDeviceKey = (restored ?: fallback).key) }
     }

@@ -104,6 +104,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         _boundService.value?.setSelectedDevice(device)
     }
 
+    fun unlinkDevice() {
+        _boundService.value?.unlinkDevice()
+    }
+
     fun setRouteMode(mode: RouteMode) {
         _boundService.value?.setRouteMode(mode)
     }

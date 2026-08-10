@@ -121,6 +121,10 @@ fun VozLiveScreen(viewModel: MainViewModel, permissionsState: PermissionsUiState
                 viewModel.selectDevice(device)
                 showDeviceSheet = false
             },
+            onUnlink = {
+                viewModel.unlinkDevice()
+                showDeviceSheet = false
+            },
             onDismiss = { showDeviceSheet = false },
         )
     }

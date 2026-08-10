@@ -26,6 +26,9 @@
     <string name="output_device_badge_speaker">Altavoz del teléfono</string>
     <string name="output_device_badge_wired">Cable</string>
     <string name="output_device_no_low_latency">Este dispositivo no soporta modo de baja latencia</string>
+    <string name="output_device_required">Selecciona un dispositivo de salida para transmitir</string>
+    <string name="output_device_unlink">Desvincular dispositivo</string>
+    <string name="output_device_unlink_desc">No se seleccionará ningún dispositivo automáticamente</string>
 
     <!-- Controles -->
     <string name="gain_label">Ganancia de voz</string>

@@ -14,6 +14,7 @@ import androidx.compose.material.icons.filled.Bluetooth
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Headphones
 import androidx.compose.material.icons.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.LinkOff
 import androidx.compose.material.icons.filled.Speaker
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -33,6 +34,7 @@ import androidx.compose.ui.unit.dp
 import com.vozlive.R
 import com.vozlive.audio.OutputDevice
 import com.vozlive.ui.theme.AccentCyan
+import com.vozlive.ui.theme.DangerRed
 import com.vozlive.ui.theme.SuccessGreen
 import com.vozlive.ui.theme.SurfaceElevatedDark
 import com.vozlive.ui.theme.SurfaceOutlineDark
@@ -111,6 +113,7 @@ fun DeviceSelectorSheet(
     devices: List<OutputDevice>,
     selectedKey: String?,
     onSelect: (OutputDevice) -> Unit,
+    onUnlink: () -> Unit,
     onDismiss: () -> Unit,
 ) {
     val sheetState = rememberModalBottomSheetState()
@@ -135,6 +138,40 @@ fun DeviceSelectorSheet(
             devices.forEach { device ->
                 DeviceRow(device = device, isSelected = device.key == selectedKey, onClick = { onSelect(device) })
             }
+            if (selectedKey != null) {
+                UnlinkRow(onClick = onUnlink)
+            }
+        }
+    }
+}
+
+@Composable
+private fun UnlinkRow(onClick: () -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
+            .padding(horizontal = 20.dp, vertical = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(
+            imageVector = Icons.Filled.LinkOff,
+            contentDescription = null,
+            tint = DangerRed,
+            modifier = Modifier.size(24.dp),
+        )
+        Spacer(Modifier.width(16.dp))
+        Column(Modifier.weight(1f)) {
+            Text(
+                text = stringResource(R.string.output_device_unlink),
+                style = MaterialTheme.typography.titleMedium,
+                color = DangerRed,
+            )
+            Text(
+                text = stringResource(R.string.output_device_unlink_desc),
+                style = MaterialTheme.typography.labelSmall,
+                color = TextSecondary,
+            )
         }
     }
 }

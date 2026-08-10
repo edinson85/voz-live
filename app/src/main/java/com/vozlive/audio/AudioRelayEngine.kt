@@ -74,6 +74,11 @@ class AudioRelayEngine(private val context: Context) {
         muted = value
     }
 
+    /** Informa que no se puede transmitir porque no hay ningún dispositivo de salida elegido. */
+    fun reportNoDeviceSelected() {
+        _status.update { it.copy(errorMessage = context.getString(R.string.output_device_required)) }
+    }
+
     /** Arranca la captura y el enrutamiento. Requiere RECORD_AUDIO ya concedido. */
     @SuppressLint("MissingPermission")
     fun start(

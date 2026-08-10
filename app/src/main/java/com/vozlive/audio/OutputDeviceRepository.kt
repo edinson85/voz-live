@@ -59,10 +59,16 @@ class OutputDeviceRepository(context: Context) {
             .sortedWith(compareByDescending<OutputDevice> { it.isBluetooth }.thenBy { it.displayName })
     }
 
+    /** Última clave elegida; null si nunca se eligió nada; [NONE_SENTINEL] si el usuario desvinculó a propósito. */
     fun lastSelectedKey(): String? = prefs.getString(KEY_LAST_SELECTED, null)
 
     fun saveSelected(device: OutputDevice) {
         prefs.edit().putString(KEY_LAST_SELECTED, device.key).apply()
+    }
+
+    /** Marca que el usuario desvinculó a propósito: no se debe auto-seleccionar nada hasta que elija de nuevo. */
+    fun clearSelected() {
+        prefs.edit().putString(KEY_LAST_SELECTED, NONE_SENTINEL).apply()
     }
 
     private fun deviceName(info: AudioDeviceInfo): String {
@@ -99,9 +105,12 @@ class OutputDeviceRepository(context: Context) {
         fun toOutputDevice(key: String) = OutputDevice(key, displayName, isBluetooth, a2dpInfo, scoInfo)
     }
 
-    private companion object {
-        const val PREFS_NAME = "vozlive_prefs"
-        const val KEY_LAST_SELECTED = "last_selected_device"
+    companion object {
+        /** Valor persistido cuando el usuario desvincula explícitamente el dispositivo. */
+        const val NONE_SENTINEL = ""
+
+        private const val PREFS_NAME = "vozlive_prefs"
+        private const val KEY_LAST_SELECTED = "last_selected_device"
 
         val RELEVANT_TYPES: Set<Int> = buildSet {
             add(AudioDeviceInfo.TYPE_BLUETOOTH_A2DP)
