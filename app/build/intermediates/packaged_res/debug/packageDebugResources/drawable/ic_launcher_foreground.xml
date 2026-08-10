@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Cápsula del micrófono -->
+    <path android:pathData="M54,26 C61.18,26 67,31.82 67,39 L67,55 C67,62.18 61.18,68 54,68 C46.82,68 41,62.18 41,55 L41,39 C41,31.82 46.82,26 54,26 Z">
+        <aapt:attr xmlns:aapt="http://schemas.android.com/aapt" name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="41"
+                android:startY="68"
+                android:endX="67"
+                android:endY="26">
+                <item android:offset="0" android:color="#22D3EE" />
+                <item android:offset="1" android:color="#8B5CF6" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Soporte / base -->
+    <path
+        android:pathData="M33,52 L33,55 C33,67.7 43.3,78 56,78 L52,78 C64.7,78 75,67.7 75,55 L75,52"
+        android:strokeColor="#F1F5F9"
+        android:strokeWidth="4.2"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+    <path
+        android:pathData="M54,78 L54,90"
+        android:strokeColor="#F1F5F9"
+        android:strokeWidth="4.2"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+    <path
+        android:pathData="M40,90 L68,90"
+        android:strokeColor="#F1F5F9"
+        android:strokeWidth="4.2"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+</vector>

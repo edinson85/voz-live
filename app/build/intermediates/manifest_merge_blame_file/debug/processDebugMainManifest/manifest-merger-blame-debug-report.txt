@@ -1,0 +1,213 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.vozlive"
+4    android:versionCode="1"
+5    android:versionName="1.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="26"
+9        android:targetSdkVersion="36" />
+10
+11    <uses-feature
+11-->/media/edinson/Apps/VozLive/app/src/main/AndroidManifest.xml:4:5-6:35
+12        android:name="android.hardware.microphone"
+12-->/media/edinson/Apps/VozLive/app/src/main/AndroidManifest.xml:5:9-51
+13        android:required="true" />
+13-->/media/edinson/Apps/VozLive/app/src/main/AndroidManifest.xml:6:9-32
+14    <uses-feature
+14-->/media/edinson/Apps/VozLive/app/src/main/AndroidManifest.xml:7:5-9:36
+15        android:name="android.hardware.bluetooth"
+15-->/media/edinson/Apps/VozLive/app/src/main/AndroidManifest.xml:8:9-50
+16        android:required="false" />
+16-->/media/edinson/Apps/VozLive/app/src/main/AndroidManifest.xml:9:9-33
+17
+18    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+18-->/media/edinson/Apps/VozLive/app/src/main/AndroidManifest.xml:11:5-71
+18-->/media/edinson/Apps/VozLive/app/src/main/AndroidManifest.xml:11:22-68
+19    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+19-->/media/edinson/Apps/VozLive/app/src/main/AndroidManifest.xml:12:5-80
+19-->/media/edinson/Apps/VozLive/app/src/main/AndroidManifest.xml:12:22-77
+20
+21    <!-- Bluetooth: API 31+ usa BLUETOOTH_CONNECT; versiones previas, los permisos clásicos -->
+22    <uses-permission
+22-->/media/edinson/Apps/VozLive/app/src/main/AndroidManifest.xml:15:5-17:38
+23        android:name="android.permission.BLUETOOTH"
+23-->/media/edinson/Apps/VozLive/app/src/main/AndroidManifest.xml:16:9-52
+24        android:maxSdkVersion="30" />
+24-->/media/edinson/Apps/VozLive/app/src/main/AndroidManifest.xml:17:9-35
+25    <uses-permission
+25-->/media/edinson/Apps/VozLive/app/src/main/AndroidManifest.xml:18:5-20:38
+26        android:name="android.permission.BLUETOOTH_ADMIN"
+26-->/media/edinson/Apps/VozLive/app/src/main/AndroidManifest.xml:19:9-58
+27        android:maxSdkVersion="30" />
+27-->/media/edinson/Apps/VozLive/app/src/main/AndroidManifest.xml:20:9-35
+28    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+28-->/media/edinson/Apps/VozLive/app/src/main/AndroidManifest.xml:21:5-76
+28-->/media/edinson/Apps/VozLive/app/src/main/AndroidManifest.xml:21:22-73
+29    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+29-->/media/edinson/Apps/VozLive/app/src/main/AndroidManifest.xml:23:5-77
+29-->/media/edinson/Apps/VozLive/app/src/main/AndroidManifest.xml:23:22-74
+30    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+30-->/media/edinson/Apps/VozLive/app/src/main/AndroidManifest.xml:24:5-77
+30-->/media/edinson/Apps/VozLive/app/src/main/AndroidManifest.xml:24:22-74
+31    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+31-->/media/edinson/Apps/VozLive/app/src/main/AndroidManifest.xml:25:5-88
+31-->/media/edinson/Apps/VozLive/app/src/main/AndroidManifest.xml:25:22-85
+32    <uses-permission android:name="android.permission.WAKE_LOCK" />
+32-->/media/edinson/Apps/VozLive/app/src/main/AndroidManifest.xml:26:5-68
+32-->/media/edinson/Apps/VozLive/app/src/main/AndroidManifest.xml:26:22-65
+33
+34    <permission
+34-->[androidx.core:core:1.17.0] /home/edinson/.gradle/caches/8.14/transforms/6eed5c4cfd27921eb0a2380cdc807bf9/transformed/core-1.17.0/AndroidManifest.xml:22:5-24:47
+35        android:name="com.vozlive.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+35-->[androidx.core:core:1.17.0] /home/edinson/.gradle/caches/8.14/transforms/6eed5c4cfd27921eb0a2380cdc807bf9/transformed/core-1.17.0/AndroidManifest.xml:23:9-81
+36        android:protectionLevel="signature" />
+36-->[androidx.core:core:1.17.0] /home/edinson/.gradle/caches/8.14/transforms/6eed5c4cfd27921eb0a2380cdc807bf9/transformed/core-1.17.0/AndroidManifest.xml:24:9-44
+37
+38    <uses-permission android:name="com.vozlive.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+38-->[androidx.core:core:1.17.0] /home/edinson/.gradle/caches/8.14/transforms/6eed5c4cfd27921eb0a2380cdc807bf9/transformed/core-1.17.0/AndroidManifest.xml:26:5-97
+38-->[androidx.core:core:1.17.0] /home/edinson/.gradle/caches/8.14/transforms/6eed5c4cfd27921eb0a2380cdc807bf9/transformed/core-1.17.0/AndroidManifest.xml:26:22-94
+39
+40    <application
+40-->/media/edinson/Apps/VozLive/app/src/main/AndroidManifest.xml:28:5-55:19
+41        android:name="com.vozlive.VozLiveApp"
+41-->/media/edinson/Apps/VozLive/app/src/main/AndroidManifest.xml:29:9-35
+42        android:allowBackup="true"
+42-->/media/edinson/Apps/VozLive/app/src/main/AndroidManifest.xml:30:9-35
+43        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+43-->[androidx.core:core:1.17.0] /home/edinson/.gradle/caches/8.14/transforms/6eed5c4cfd27921eb0a2380cdc807bf9/transformed/core-1.17.0/AndroidManifest.xml:28:18-86
+44        android:debuggable="true"
+45        android:enableOnBackInvokedCallback="true"
+45-->/media/edinson/Apps/VozLive/app/src/main/AndroidManifest.xml:36:9-51
+46        android:extractNativeLibs="false"
+47        android:icon="@mipmap/ic_launcher"
+47-->/media/edinson/Apps/VozLive/app/src/main/AndroidManifest.xml:31:9-43
+48        android:label="@string/app_name"
+48-->/media/edinson/Apps/VozLive/app/src/main/AndroidManifest.xml:32:9-41
+49        android:roundIcon="@mipmap/ic_launcher"
+49-->/media/edinson/Apps/VozLive/app/src/main/AndroidManifest.xml:33:9-48
+50        android:supportsRtl="true"
+50-->/media/edinson/Apps/VozLive/app/src/main/AndroidManifest.xml:34:9-35
+51        android:theme="@style/Theme.VozLive" >
+51-->/media/edinson/Apps/VozLive/app/src/main/AndroidManifest.xml:35:9-45
+52        <activity
+52-->/media/edinson/Apps/VozLive/app/src/main/AndroidManifest.xml:38:9-48:20
+53            android:name="com.vozlive.MainActivity"
+53-->/media/edinson/Apps/VozLive/app/src/main/AndroidManifest.xml:39:13-41
+54            android:exported="true"
+54-->/media/edinson/Apps/VozLive/app/src/main/AndroidManifest.xml:40:13-36
+55            android:launchMode="singleTop"
+55-->/media/edinson/Apps/VozLive/app/src/main/AndroidManifest.xml:41:13-43
+56            android:theme="@style/Theme.VozLive"
+56-->/media/edinson/Apps/VozLive/app/src/main/AndroidManifest.xml:42:13-49
+57            android:windowSoftInputMode="adjustResize" >
+57-->/media/edinson/Apps/VozLive/app/src/main/AndroidManifest.xml:43:13-55
+58            <intent-filter>
+58-->/media/edinson/Apps/VozLive/app/src/main/AndroidManifest.xml:44:13-47:29
+59                <action android:name="android.intent.action.MAIN" />
+59-->/media/edinson/Apps/VozLive/app/src/main/AndroidManifest.xml:45:17-69
+59-->/media/edinson/Apps/VozLive/app/src/main/AndroidManifest.xml:45:25-66
+60
+61                <category android:name="android.intent.category.LAUNCHER" />
+61-->/media/edinson/Apps/VozLive/app/src/main/AndroidManifest.xml:46:17-77
+61-->/media/edinson/Apps/VozLive/app/src/main/AndroidManifest.xml:46:27-74
+62            </intent-filter>
+63        </activity>
+64
+65        <service
+65-->/media/edinson/Apps/VozLive/app/src/main/AndroidManifest.xml:50:9-53:58
+66            android:name="com.vozlive.service.VoiceRelayService"
+66-->/media/edinson/Apps/VozLive/app/src/main/AndroidManifest.xml:51:13-54
+67            android:exported="false"
+67-->/media/edinson/Apps/VozLive/app/src/main/AndroidManifest.xml:52:13-37
+68            android:foregroundServiceType="microphone" />
+68-->/media/edinson/Apps/VozLive/app/src/main/AndroidManifest.xml:53:13-55
+69
+70        <activity
+70-->[androidx.compose.ui:ui-tooling-android:1.11.4] /home/edinson/.gradle/caches/8.14/transforms/95a9b34d9255c1f96c2c29d91c224281/transformed/ui-tooling/AndroidManifest.xml:23:9-25:39
+71            android:name="androidx.compose.ui.tooling.PreviewActivity"
+71-->[androidx.compose.ui:ui-tooling-android:1.11.4] /home/edinson/.gradle/caches/8.14/transforms/95a9b34d9255c1f96c2c29d91c224281/transformed/ui-tooling/AndroidManifest.xml:24:13-71
+72            android:exported="true" />
+72-->[androidx.compose.ui:ui-tooling-android:1.11.4] /home/edinson/.gradle/caches/8.14/transforms/95a9b34d9255c1f96c2c29d91c224281/transformed/ui-tooling/AndroidManifest.xml:25:13-36
+73
+74        <uses-library
+74-->[androidx.window:window:1.5.0] /home/edinson/.gradle/caches/8.14/transforms/d68f22170f49a4b8cd6e218ac671a6b4/transformed/window-1.5.0/AndroidManifest.xml:23:9-25:40
+75            android:name="androidx.window.extensions"
+75-->[androidx.window:window:1.5.0] /home/edinson/.gradle/caches/8.14/transforms/d68f22170f49a4b8cd6e218ac671a6b4/transformed/window-1.5.0/AndroidManifest.xml:24:13-54
+76            android:required="false" />
+76-->[androidx.window:window:1.5.0] /home/edinson/.gradle/caches/8.14/transforms/d68f22170f49a4b8cd6e218ac671a6b4/transformed/window-1.5.0/AndroidManifest.xml:25:13-37
+77        <uses-library
+77-->[androidx.window:window:1.5.0] /home/edinson/.gradle/caches/8.14/transforms/d68f22170f49a4b8cd6e218ac671a6b4/transformed/window-1.5.0/AndroidManifest.xml:26:9-28:40
+78            android:name="androidx.window.sidecar"
+78-->[androidx.window:window:1.5.0] /home/edinson/.gradle/caches/8.14/transforms/d68f22170f49a4b8cd6e218ac671a6b4/transformed/window-1.5.0/AndroidManifest.xml:27:13-51
+79            android:required="false" />
+79-->[androidx.window:window:1.5.0] /home/edinson/.gradle/caches/8.14/transforms/d68f22170f49a4b8cd6e218ac671a6b4/transformed/window-1.5.0/AndroidManifest.xml:28:13-37
+80
+81        <provider
+81-->[androidx.emoji2:emoji2:1.4.0] /home/edinson/.gradle/caches/8.14/transforms/3661e0613f2b101035a9f3826621c4bc/transformed/emoji2-1.4.0/AndroidManifest.xml:24:9-32:20
+82            android:name="androidx.startup.InitializationProvider"
+82-->[androidx.emoji2:emoji2:1.4.0] /home/edinson/.gradle/caches/8.14/transforms/3661e0613f2b101035a9f3826621c4bc/transformed/emoji2-1.4.0/AndroidManifest.xml:25:13-67
+83            android:authorities="com.vozlive.androidx-startup"
+83-->[androidx.emoji2:emoji2:1.4.0] /home/edinson/.gradle/caches/8.14/transforms/3661e0613f2b101035a9f3826621c4bc/transformed/emoji2-1.4.0/AndroidManifest.xml:26:13-68
+84            android:exported="false" >
+84-->[androidx.emoji2:emoji2:1.4.0] /home/edinson/.gradle/caches/8.14/transforms/3661e0613f2b101035a9f3826621c4bc/transformed/emoji2-1.4.0/AndroidManifest.xml:27:13-37
+85            <meta-data
+85-->[androidx.emoji2:emoji2:1.4.0] /home/edinson/.gradle/caches/8.14/transforms/3661e0613f2b101035a9f3826621c4bc/transformed/emoji2-1.4.0/AndroidManifest.xml:29:13-31:52
+86                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+86-->[androidx.emoji2:emoji2:1.4.0] /home/edinson/.gradle/caches/8.14/transforms/3661e0613f2b101035a9f3826621c4bc/transformed/emoji2-1.4.0/AndroidManifest.xml:30:17-75
+87                android:value="androidx.startup" />
+87-->[androidx.emoji2:emoji2:1.4.0] /home/edinson/.gradle/caches/8.14/transforms/3661e0613f2b101035a9f3826621c4bc/transformed/emoji2-1.4.0/AndroidManifest.xml:31:17-49
+88            <meta-data
+88-->[androidx.lifecycle:lifecycle-process:2.9.4] /home/edinson/.gradle/caches/8.14/transforms/39f9515d9c06dd6d6b3896c332eb3918/transformed/lifecycle-process-2.9.4/AndroidManifest.xml:29:13-31:52
+89                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+89-->[androidx.lifecycle:lifecycle-process:2.9.4] /home/edinson/.gradle/caches/8.14/transforms/39f9515d9c06dd6d6b3896c332eb3918/transformed/lifecycle-process-2.9.4/AndroidManifest.xml:30:17-78
+90                android:value="androidx.startup" />
+90-->[androidx.lifecycle:lifecycle-process:2.9.4] /home/edinson/.gradle/caches/8.14/transforms/39f9515d9c06dd6d6b3896c332eb3918/transformed/lifecycle-process-2.9.4/AndroidManifest.xml:31:17-49
+91            <meta-data
+91-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/edinson/.gradle/caches/8.14/transforms/93524b46c09b63d24010a731d28b4c48/transformed/profileinstaller-1.4.0/AndroidManifest.xml:29:13-31:52
+92                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+92-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/edinson/.gradle/caches/8.14/transforms/93524b46c09b63d24010a731d28b4c48/transformed/profileinstaller-1.4.0/AndroidManifest.xml:30:17-85
+93                android:value="androidx.startup" />
+93-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/edinson/.gradle/caches/8.14/transforms/93524b46c09b63d24010a731d28b4c48/transformed/profileinstaller-1.4.0/AndroidManifest.xml:31:17-49
+94        </provider>
+95
+96        <receiver
+96-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/edinson/.gradle/caches/8.14/transforms/93524b46c09b63d24010a731d28b4c48/transformed/profileinstaller-1.4.0/AndroidManifest.xml:34:9-52:20
+97            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+97-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/edinson/.gradle/caches/8.14/transforms/93524b46c09b63d24010a731d28b4c48/transformed/profileinstaller-1.4.0/AndroidManifest.xml:35:13-76
+98            android:directBootAware="false"
+98-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/edinson/.gradle/caches/8.14/transforms/93524b46c09b63d24010a731d28b4c48/transformed/profileinstaller-1.4.0/AndroidManifest.xml:36:13-44
+99            android:enabled="true"
+99-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/edinson/.gradle/caches/8.14/transforms/93524b46c09b63d24010a731d28b4c48/transformed/profileinstaller-1.4.0/AndroidManifest.xml:37:13-35
+100            android:exported="true"
+100-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/edinson/.gradle/caches/8.14/transforms/93524b46c09b63d24010a731d28b4c48/transformed/profileinstaller-1.4.0/AndroidManifest.xml:38:13-36
+101            android:permission="android.permission.DUMP" >
+101-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/edinson/.gradle/caches/8.14/transforms/93524b46c09b63d24010a731d28b4c48/transformed/profileinstaller-1.4.0/AndroidManifest.xml:39:13-57
+102            <intent-filter>
+102-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/edinson/.gradle/caches/8.14/transforms/93524b46c09b63d24010a731d28b4c48/transformed/profileinstaller-1.4.0/AndroidManifest.xml:40:13-42:29
+103                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+103-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/edinson/.gradle/caches/8.14/transforms/93524b46c09b63d24010a731d28b4c48/transformed/profileinstaller-1.4.0/AndroidManifest.xml:41:17-91
+103-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/edinson/.gradle/caches/8.14/transforms/93524b46c09b63d24010a731d28b4c48/transformed/profileinstaller-1.4.0/AndroidManifest.xml:41:25-88
+104            </intent-filter>
+105            <intent-filter>
+105-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/edinson/.gradle/caches/8.14/transforms/93524b46c09b63d24010a731d28b4c48/transformed/profileinstaller-1.4.0/AndroidManifest.xml:43:13-45:29
+106                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+106-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/edinson/.gradle/caches/8.14/transforms/93524b46c09b63d24010a731d28b4c48/transformed/profileinstaller-1.4.0/AndroidManifest.xml:44:17-85
+106-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/edinson/.gradle/caches/8.14/transforms/93524b46c09b63d24010a731d28b4c48/transformed/profileinstaller-1.4.0/AndroidManifest.xml:44:25-82
+107            </intent-filter>
+108            <intent-filter>
+108-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/edinson/.gradle/caches/8.14/transforms/93524b46c09b63d24010a731d28b4c48/transformed/profileinstaller-1.4.0/AndroidManifest.xml:46:13-48:29
+109                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+109-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/edinson/.gradle/caches/8.14/transforms/93524b46c09b63d24010a731d28b4c48/transformed/profileinstaller-1.4.0/AndroidManifest.xml:47:17-88
+109-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/edinson/.gradle/caches/8.14/transforms/93524b46c09b63d24010a731d28b4c48/transformed/profileinstaller-1.4.0/AndroidManifest.xml:47:25-85
+110            </intent-filter>
+111            <intent-filter>
+111-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/edinson/.gradle/caches/8.14/transforms/93524b46c09b63d24010a731d28b4c48/transformed/profileinstaller-1.4.0/AndroidManifest.xml:49:13-51:29
+112                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+112-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/edinson/.gradle/caches/8.14/transforms/93524b46c09b63d24010a731d28b4c48/transformed/profileinstaller-1.4.0/AndroidManifest.xml:50:17-95
+112-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/edinson/.gradle/caches/8.14/transforms/93524b46c09b63d24010a731d28b4c48/transformed/profileinstaller-1.4.0/AndroidManifest.xml:50:25-92
+113            </intent-filter>
+114        </receiver>
+115    </application>
+116
+117</manifest>
